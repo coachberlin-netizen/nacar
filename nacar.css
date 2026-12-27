@@ -56,3 +56,4 @@ footer{position:relative;background:var(--bg);display:flex;flex-wrap:wrap;gap:8p
 #ruta{display:none}.copia::before{inset:42% -30% -12%}.copia,.der .copia{justify-content:flex-end;padding-bottom:12vh;margin-inline:0}}
 @media(max-width:600px){#pantalla:not(.full){font-size:calc(var(--tam)*.8)}header nav a:first-child{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+#preg{display:flex;gap:8px;margin-top:10px;justify-content:var(--al,left)}#preg[hidden]{display:none}#preg button{min-width:64px}

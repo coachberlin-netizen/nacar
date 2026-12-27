@@ -10,7 +10,7 @@ const PRES = {
   'A un lado':{perla:sitio(97,4,true,80),texto:sitio(97,42),caja:sitio(97,96),reloj:sitio(4,5,false),tareas:sitio(4,96,false)},
   'Casi nada':{perla:sitio(98,97,true,60,60),texto:sitio(50,95),caja:sitio(50,4,false),reloj:sitio(4,5,false),tareas:sitio(96,5,false)}};
 const copia = o => JSON.parse(JSON.stringify(o));
-const BASE = {nombre:'Nácar',saludo:'Buenas. ¿Por dónde empezamos?',letra:'Jura',tam:19,peso:500,esp:1,tinta:'auto',voz:'',vel:100,hablar:true,inv:35,esconder:0,fondo:'noche',pal:'nacar',color:'#f0a9bd',modo:'directo',largo:'corto',p:PRES['Esquinas']};
+const BASE = {nombre:'Nácar',saludo:'Buenas. ¿Por dónde empezamos?',letra:'Jura',tam:19,peso:500,esp:1,tinta:'auto',voz:'',vel:100,hablar:true,inv:35,esconder:0,fondo:'noche',pal:'nacar',color:'#f0a9bd',modo:'directo',largo:'corto',solo:false,p:PRES['Esquinas']};
 if (innerWidth < 600) BASE.p = {...copia(BASE.p),tareas:{...BASE.p.tareas,on:false}};
 const CLAVE = 'nacar-ajustes';
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -37,7 +37,7 @@ function pinta() {
   }
   $('z-texto').style.setProperty('--al',S.p.texto.x < 34 ? 'left' : S.p.texto.x > 66 ? 'right' : 'center');
   for (const k of ['tam','peso','esp','vel','inv','nombre','saludo','color']) if ($(k) !== document.activeElement || $(k).type === 'range') $(k).value = S[k];
-  $('hablar').checked = S.hablar; const q = S.p[pieza]; $('pon').checked = q.on; $('pk').value = q.k; $('pop').value = q.op;
+  $('hablar').checked = S.hablar; $('solo').checked = S.solo; const q = S.p[pieza]; $('pon').checked = q.on; $('pk').value = q.k; $('pop').value = q.op;
   for (const [k,v] of [['tam',S.tam+' px'],['peso',S.peso],['esp',S.esp+' %'],['vel',(S.vel/100).toLocaleString('es')+' ×'],['inv',S.inv+' %'],['pk',q.k+' %'],['pop',q.op+' %']]) $('o'+k).textContent = v;
   document.querySelectorAll('.ops [data-k]').forEach(e => e.setAttribute('aria-pressed',String(e.dataset.k === 'pieza' ? pieza : S[e.dataset.k]) === e.dataset.v));
   document.querySelectorAll('#rej button').forEach(e => e.setAttribute('aria-pressed',Math.abs(q.x-e.dataset.x) < 9 && Math.abs(q.y-e.dataset.y) < 9));
@@ -81,6 +81,14 @@ for (const k of ['tam','peso','esp','vel','inv','nombre','saludo','color']) {
 for (const [id,k] of [['pk','k'],['pop','op']]) { $(id).addEventListener('input',() => { S.p[pieza][k] = +$(id).value; pinta(); despierta(); }); $(id).addEventListener('change',guarda); }
 $('pon').addEventListener('change',() => { S.p[pieza].on = $('pon').checked; guarda(); });
 $('hablar').addEventListener('change',() => { S.hablar = $('hablar').checked; if (!S.hablar) calla(); guarda(); });
+// Permisos: con el extra activado hace los recados sin preguntar; las compras se preguntan siempre
+const dice = t => { hist.length || hist.push(null); S.p.texto.on = true; pinta(); $('resp').textContent = t; $('solon').textContent = t; despierta(); };
+const pregunta = (t,si,no) => { dice(t); $('solon').textContent = t+' Contesta en la pantalla de prueba.'; $('preg').hidden = false; $('psi').onclick = () => { $('preg').hidden = true; si(); }; $('pno').onclick = () => { $('preg').hidden = true; dice(no); }; };
+const RECADOS = ['Regar las plantas','Bajar la basura','Llamar a mamá']; let nrec = 0;
+const recado = t => { const s = document.createElement('span'); s.textContent = t; const l = $('z-tareas'); l.querySelectorAll('.nuevo').forEach((e,i,a) => { if (i <= a.length-2) e.remove(); }); s.className = 'nuevo'; l.insertBefore(s,l.querySelector('small')); if (innerWidth >= 600) S.p.tareas.on = true; };
+$('solo').addEventListener('change',() => { S.solo = $('solo').checked; $('preg').hidden = true; guarda(); dice(S.solo ? 'Desde ahora lo hago solo. Solo te preguntaré antes de comprar.' : 'De acuerdo, volveré a preguntarte antes de hacer cada cosa.'); });
+$('prec').onclick = () => { $('preg').hidden = true; const t = RECADOS[nrec++%RECADOS.length], va = () => { recado(t); dice(`Hecho. He apuntado «${t}» en tus tareas.`); }; S.solo ? va() : pregunta(`¿Te apunto «${t}» en las tareas?`,va,'Vale, no lo apunto.'); };
+$('pcom').onclick = () => pregunta('Dos entradas de cine por 18 €. ¿Las compro?',() => dice('Con tu sí, haría la compra. Aquí es solo un ejemplo.'),'Vale, no compro nada.');
 $('des').addEventListener('click',() => { if (!atras.length) return; S = JSON.parse(atras.pop()); if (S.fondo === 'foto' && !foto) S.fondo = 'noche'; previo = JSON.stringify(S); guarda(); });
 $('cero').addEventListener('click',() => { S = copia(BASE); guarda(); });
 $('cap').addEventListener('change',() => {
