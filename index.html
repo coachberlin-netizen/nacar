@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Nácar, un asistente que vive en tu pantalla</title>
+<meta name="description" content="Nácar, un asistente que vive en tu pantalla. Baja por un mundo submarino en 3D y personaliza su letra, voz, color, invisibilidad y el sitio de cada pieza.">
+<link rel="canonical" href="https://coachberlin-netizen.github.io/nacar/"><meta property="og:url" content="https://coachberlin-netizen.github.io/nacar/">
+<meta property="og:title" content="Nácar, un asistente que vive en tu pantalla"><meta property="og:description" content="Un viaje submarino en 3D y un taller para personalizarlo."><meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Audiowide&family=Caveat:wght@400;700&family=Cormorant+Garamond:wght@400;700&family=Figtree:wght@300..800&family=JetBrains+Mono:wght@300..800&family=Jura:wght@300..700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nacar.css"></head><body>
+<canvas id="mundo" aria-hidden="true"></canvas>
+<header><a href="#inicio" class="marca" data-n>Nácar</a><nav aria-label="Principal"><a href="#dia">Qué hace</a><a href="#taller">Personalizar</a></nav></header>
+<nav id="ruta" aria-label="Recorrido"><a href="#inicio">Inicio</a><a href="#escucha">Escucha</a><a href="#piensa">Piensa</a><a href="#dia">Tu día</a><a href="#invisible">Invisible</a></nav>
+<main>
+<section class="esc" id="inicio"><div class="copia"><h1 data-n>Nácar</h1><p>Un asistente que vive en tu pantalla y solo se nota cuando lo llamas.</p><p class="bot"><a class="b pri" href="#escucha">Bajar con él</a><a class="b" href="#taller">Personalizarlo</a></p></div></section>
+<section class="esc" id="escucha"><div class="copia"><h2>Háblale como a cualquiera</h2><p>La idea: por voz o por escrito. Lo que dices entra como una onda y vuelve convertido en respuesta.</p></div></section>
+<section class="esc der" id="piensa"><div class="copia"><h2>Piensa mientras tú sigues</h2><p>Pensado para llevar una inteligencia artificial por dentro, seguir el hilo y contestar con el carácter que le pongas.</p></div></section>
+<section class="esc" id="dia"><div class="copia"><h2>Tu día flota a tu lado</h2><p>La hora, las tareas y las respuestas son piezas sueltas. Cada una se queda donde la dejes.</p></div></section>
+<section class="esc der" id="invisible"><div class="copia"><h2>Las ventanas se van, las letras se quedan</h2><p>Baja la invisibilidad a tu gusto: panel de cristal, solo texto o nada hasta que muevas el ratón.</p></div></section>
+<section id="taller"><div class="intro"><h2>Hazlo tuyo</h2><p>Arrastra las piezas por la pantalla y cambia lo que quieras. Se guarda solo en este navegador. Es una demostración del diseño: aquí todavía no contesta.</p></div>
+<div class="banco"><div class="mesa">
+<div id="pantalla" data-fondo="noche" aria-label="Pantalla de prueba">
+<div class="fondo" aria-hidden="true"><div class="doc"><b></b><i></i><i></i><i></i><i></i><b></b><i></i><i></i><i></i></div></div>
+<div class="pz" id="z-perla" data-z="perla" tabindex="0" role="group" aria-label="Perla. Muévela con las flechas"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="gp" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="var(--c)"/><stop offset=".62" stop-color="var(--a)"/><stop offset="1" stop-color="var(--b)"/></radialGradient></defs><g id="varillas"></g><circle cx="60" cy="76" r="19" fill="url(#gp)"/><ellipse cx="53" cy="68" rx="5" ry="3.4" fill="#fff" opacity=".85" transform="rotate(-32 53 68)"/></svg></div>
+<div class="pz pan" id="z-texto" data-z="texto" tabindex="0" role="group" aria-label="Letras de la respuesta. Muévelas con las flechas"><strong data-n>Nácar</strong><p id="resp" aria-live="polite"></p></div>
+<div class="pz pan" id="z-reloj" data-z="reloj" tabindex="0" role="group" aria-label="Reloj. Muévelo con las flechas"><time id="hora">00:00</time><span id="fecha"></span></div>
+<div class="pz pan" id="z-tareas" data-z="tareas" tabindex="0" role="group" aria-label="Tareas de ejemplo. Muévelas con las flechas"><strong>Hoy</strong><span>Llamar al dentista</span><span>Comprar café</span><span>Correo a Marta, 17:00</span><small>Tareas de ejemplo</small></div>
+<form class="pz pan" id="z-caja" data-z="caja"><span class="asa" tabindex="0" role="button" aria-label="Mover la caja con las flechas"></span><input id="q" autocomplete="off" aria-label="Escríbele" placeholder="Pídeme algo"><button type="button" id="mic" hidden>Hablar</button><button id="env">Enviar</button></form>
+<button type="button" id="salir" hidden>Salir</button></div>
+<div class="bajo"><button class="b pri" id="usar" type="button">Verlo a pantalla completa</button><button class="b" id="des" type="button" disabled>Deshacer</button><button class="b" id="cero" type="button">Empezar de cero</button></div></div>
+<div class="mandos"><div role="tablist" class="tabs" aria-label="Qué quieres cambiar" id="tabs"></div>
+<div role="tabpanel" data-t="Sitios"><fieldset><legend>Colocaciones rápidas</legend><div class="ops" id="pres"></div></fieldset>
+<fieldset><legend>Pieza</legend><div class="ops" id="piezas"></div></fieldset>
+<div class="dos"><fieldset><legend>Dónde va</legend><div id="rej"></div></fieldset><div><label class="chk"><input type="checkbox" id="pon"> Mostrar esta pieza</label><label for="pk">Tamaño <output id="opk"></output></label><input type="range" id="pk" min="50" max="200" step="5"><label for="pop">Cuánto se ve <output id="opop"></output></label><input type="range" id="pop" min="10" max="100" step="5"></div></div></div>
+<div role="tabpanel" data-t="Letra" hidden><fieldset><legend>Tipo de letra</legend><div class="ops letras" id="letras"></div></fieldset>
+<label for="tam">Tamaño <output id="otam"></output></label><input type="range" id="tam" min="12" max="34">
+<label for="peso">Grosor <output id="opeso"></output></label><input type="range" id="peso" min="300" max="700" step="100">
+<label for="esp">Separación <output id="oesp"></output></label><input type="range" id="esp" min="-2" max="20">
+<fieldset><legend>Color de las letras</legend><div class="ops" id="tintas"></div></fieldset></div>
+<div role="tabpanel" data-t="Voz" hidden><div id="voces" hidden></div>
+<label for="vel">Velocidad <output id="ovel"></output></label><input type="range" id="vel" min="70" max="150" step="5">
+<label class="chk"><input type="checkbox" id="hablar"> Leer las respuestas en voz alta</label><button class="b" type="button" id="probar">Probar la voz</button><p id="vozn" role="status"></p></div>
+<div role="tabpanel" data-t="Invisible" hidden><label for="inv">Invisibilidad de los paneles <output id="oinv"></output></label><input type="range" id="inv" min="0" max="100"><p>Al 100 % no queda ningún panel: solo las letras sobre tu pantalla.</p>
+<fieldset><legend>Esconderse del todo</legend><div class="ops" id="esconder"></div></fieldset><p>Vuelve en cuanto mueves el ratón, tocas o escribes.</p>
+<fieldset><legend>Probar sobre</legend><div class="ops" id="fondos"></div></fieldset><label for="cap">O sobre una captura tuya</label><input type="file" id="cap" accept="image/*"><p>La captura no sale de tu navegador ni se guarda.</p></div>
+<div role="tabpanel" data-t="Color" hidden><fieldset><legend>Colores de la perla y del mundo</legend><div class="ops pals" id="pals"></div></fieldset><label for="color">Tu propio color</label><input type="color" id="color"></div>
+<div role="tabpanel" data-t="Carácter" hidden><label for="nombre">Nombre</label><input id="nombre" maxlength="18" autocomplete="off"><label for="saludo">Saludo</label><input id="saludo" maxlength="90" autocomplete="off"><fieldset><legend>Manera de contestar</legend><div class="ops" id="modos"></div></fieldset><fieldset><legend>Largo</legend><div class="ops" id="largos"></div></fieldset></div>
+</div></div></section></main>
+<footer><span data-n>Nácar</span><a href="#inicio">Volver arriba</a></footer>
+<script src="three.min.js"></script><script src="taller.js"></script><script src="mundo.js"></script></body></html>
